@@ -40,6 +40,23 @@ Status: decisões consolidadas na mentoria e propostas de controle técnico, suj
 - RN-032: Falha de e-mail não invalida alteração efetivada.
 - RN-033: Tentativa não comprovadamente recebida durante indisponibilidade não é automaticamente aceita; suporte poderá analisar.
 
+
+## RN-052 — Retorno à cobertura anteriormente utilizada
+
+O cliente poderá selecionar uma cobertura anteriormente utilizada, desde que a proposta esteja vigente, exista saldo de alterações, a cobertura selecionada seja diferente da atual e a alteração seja confirmada e efetivada com sucesso.
+
+O retorno deverá:
+- Gerar um novo número de proposta.
+- Consumir uma alteração disponível.
+- Atualizar o status da proposta anterior para `ALTERADA`.
+- Preservar a validade original.
+- Recalcular o valor conforme a cobertura selecionada.
+- Manter o histórico das propostas anteriores.
+
+A seleção de uma cobertura anteriormente utilizada não deverá ser bloqueada exclusivamente por já constar no histórico.
+
+Status da decisão: definida na mentoria funcional do projeto, sujeita à validação de produto.
+
 ## Pendências
 1. Dia inicial dos 30 dias, fuso e precisão.
 2. Idade na simulação, contratação ou ambas; completar 80 anos.
