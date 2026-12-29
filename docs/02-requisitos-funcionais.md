@@ -102,7 +102,7 @@ Modalidades futuras, mecanismos de autenticação, políticas de cancelamento e 
 | RF-054 | Consultar resultado persistido antes de repetir operação com resultado desconhecido. | RN-025; MSG-REC-001/002 |
 | RF-055 | Retornar resultado conhecido sem gerar nova proposta ou consumir alteração adicional. | RN-025/026; MSG-REC-003 |
 | RF-056 | Informar estado pendente quando não for possível confirmar o resultado. | RN-025; MSG-REC-001/002/005 |
-| RF-057 | Permitir nova tentativa quando houver falha confirmada sem efetivação, conforme validade e elegibilidade. | RN-014/033; MSG-REC-004 |
+| RF-057 | Permitir nova tentativa quando houver falha confirmada sem efetivação, conforme validade e elegibilidade; em concorrência aplicar RN-053 e exigir nova ação explícita quando cabível. | RN-014/033; MSG-REC-004 |
 | RF-058 | Registrar informações de auditoria de recebimento, processamento, efeito, validade e comunicação quando disponíveis. | RN-028 |
 | RF-059 | Apresentar confirmação de alteração independentemente da entrega do e-mail. | RN-019/032; MSG-REC-006 |
 | RF-060 | Interromper futuros lembretes de versão substituída e preservar histórico de envios. | RN-020 |
@@ -136,3 +136,39 @@ Modalidades futuras, mecanismos de autenticação, políticas de cancelamento e 
 
 ---
 *Documento inicial de análise funcional. Referências cruzadas são preliminares e deverão ser revisadas em conjunto com a matriz de rastreabilidade.*
+
+
+## 9. Concorrência e nova confirmação — RN-053
+
+| ID | Requisito funcional | Rastreabilidade |
+|---|---|---|
+| RF-065 | Validar estado oficial da proposta antes da contratação. | RN-053; RN-010 |
+| RF-066 | Validar estado oficial antes da alteração. | RN-053; RN-014 |
+| RF-067 | Impedir contratação de proposta substituída ou incompatível. | RN-011; RN-053; MSG-ALT-010 |
+| RF-068 | Impedir alteração de proposta contratada. | RN-053; MSG-CON-004 |
+| RF-069 | Ordenar operações concorrentes conforme recebimento oficial. | RN-028/053 |
+| RF-070 | Impedir efeitos conflitantes ou duplicados. | RN-026/030/053 |
+| RF-071 | Informar desatualização e necessidade de revisão quando aplicável. | RN-053; MSG-CON-001/002 |
+| RF-072 | Revalidar operações subsequentes após resolução anterior. | RN-053 |
+| RF-073 | Preservar precedência por proposta/cadeia conflitante. | RN-053 |
+| RF-074 | Permitir processamento independente de cadeias não conflitantes. | RN-016/053 |
+| RF-075 | Identificar concorrência e vincular solicitações à proposta/cadeia. | RN-053 |
+| RF-076 | Registrar ordem oficial de recebimento. | RN-028/053 |
+| RF-077 | Controlar processamento sequencial das operações conflitantes. | RN-053 |
+| RF-078 | Distinguir falha confirmada de resultado desconhecido. | RN-025/053 |
+| RF-079 | Impedir contratação automática após falha da alteração concorrente. | RN-053; MSG-CON-002 |
+| RF-080 | Exigir nova ação explícita após falha concorrente, em ambos os sentidos. | RN-053; MSG-CON-002/003 |
+| RF-081 | Registrar tentativas e resultados para auditoria. | RN-028/053 |
+| RF-082 | Preservar saldo quando não houver alteração efetivada. | RN-014/053 |
+| RF-083 | Impedir cobrança decorrente de operação não efetivada. | RN-030/053 |
+| RF-084 | Aplicar ordenação determinística em empate conforme critério técnico aprovado. | RN-053; pendência de critério |
+| RF-085 | Bloquear alteração concorrente antiga após falha de contratação. | RN-053; MSG-CON-003 |
+| RF-086 | Distinguir nova ação explícita de repetição técnica automática. | RN-025/026/053 |
+| RF-087 | Consultar estado oficial na nova tentativa. | RN-053 |
+| RF-088 | Verificar contratação efetivada antes de permitir alteração. | RN-053; MSG-CON-004 |
+| RF-089 | Verificar apólice emitida antes de permitir alteração. | RN-053; MSG-CON-004 |
+| RF-090 | Verificar operações pendentes antes de prosseguir. | RN-025/053; MSG-CON-005 |
+| RF-091 | Não reaproveitar automaticamente solicitação concorrente antiga. | RN-053 |
+| RF-092 | Revalidar validade, status, versão, saldo e demais critérios na nova tentativa. | RN-021 a RN-024/053 |
+
+Casos de teste CT-CON e CT-ALT da mentoria são candidatos; numeração oficial e matriz serão consolidadas posteriormente.
