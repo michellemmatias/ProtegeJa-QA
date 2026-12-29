@@ -17,7 +17,7 @@ Status: decisões consolidadas na mentoria e propostas de controle técnico, suj
 - RN-011: Alteração efetivada cria novo identificador; anterior fica Alterada, consultável e não editável/contratável.
 - RN-012: Nova versão preserva vencimento original.
 - RN-013: Máximo de duas alterações efetivadas por cadeia; escolha original não conta.
-- RN-014: Seleção, desistência, mesma cobertura ou falha sem efetivação não consomem alteração.
+- RN-014: Seleção, desistência, mesma cobertura ou falha sem efetivação não consomem alteração. Nova tentativa segue elegibilidade e, em concorrência, RN-053.
 - RN-015: Após duas alterações, bloquear mudança, não contratação enquanto elegível.
 - RN-016: Modalidades diferentes geram propostas independentes.
 - RN-017: Reaproveitar dados válidos e revalidar o necessário; critérios pendentes.
@@ -57,6 +57,27 @@ A seleção de uma cobertura anteriormente utilizada não deverá ser bloqueada 
 
 Status da decisão: definida na mentoria funcional do projeto, sujeita à validação de produto.
 
+## RN-053 — Concorrência, ordem de recebimento e nova confirmação
+
+Status: decisão funcional aprovada na mentoria, sujeita à validação de produto. Substitui a definição genérica de prioridade da RN-026 quando aplicável.
+
+- Operações conflitantes da mesma proposta/cadeia são ordenadas pelo recebimento oficial confiável no backend; ordem determinística de empate a definir tecnicamente e validar com produto.
+- A primeira operação recebida tem precedência, sem prioridade fixa de alteração ou contratação. A segunda aguarda resolução e revalidação.
+- Se a primeira operação se efetivar, a concorrente é avaliada contra o estado resultante; proposta substituída ou contratada não pode ser alterada/contratada indevidamente.
+- Se a primeira falhar sem efeitos confirmados, a segunda solicitação concorrente antiga não é efetivada automaticamente. Exigir nova ação explícita do cliente, tanto para contratar após falha de alteração quanto para alterar após falha de contratação.
+- Resultado desconhecido não equivale a falha confirmada. Consultar/recuperar por ID de operação (RN-025); não efetivar a concorrente enquanto houver incerteza ou operação pendente.
+- Na nova tentativa, consultar estado oficial persistido: status, versão, contratação/apólice, operações pendentes, validade, saldo de alterações e demais critérios aplicáveis. Não confiar na tela desatualizada.
+- Nova contratação requer revisão e confirmação explícita da cobertura e valor vigentes. Nova alteração segue confirmação e elegibilidade normais.
+- Falha confirmada sem efeitos não cria proposta, não consome alteração, não gera contrato/apólice nem cobrança decorrente da operação malsucedida.
+- Registrar ordem, identificadores, resultados e efeitos para auditoria. Repetição técnica da mesma operação não constitui nova ação explícita.
+- Propostas/cadeias independentes podem ser processadas independentemente, observadas demais regras.
+- A regra não prorroga validade nem altera RN-021 a RN-024. Pendência: efeito de falha anterior sobre operação concorrente recebida dentro do prazo e nova ação após expiração; não presumir exceção.
+
+Exemplo A: alteração recebida primeiro, falha confirmada; contratação concorrente antiga bloqueada; cliente revisa e confirma novamente se elegível.
+Exemplo B: contratação recebida primeiro, falha confirmada; alteração concorrente antiga bloqueada; cliente solicita novamente; backend verifica ausência de contratação/apólice e demais critérios antes de permitir.
+
+Pendências de implementação/produto: definição de ordenação em empate, escopo exato de fila por cadeia, semântica de nova confirmação e conciliação de cobrança externa/estorno se houver efeito parcial. Não são critérios técnicos já homologados.
+
 ## Pendências
 1. Dia inicial dos 30 dias, fuso e precisão.
 2. Idade na simulação, contratação ou ambas; completar 80 anos.
@@ -68,3 +89,4 @@ Status da decisão: definida na mentoria funcional do projeto, sujeita à valida
 8. Indisponibilidade antes do recebimento.
 9. Coordenação API/batch e compatibilidade de versões.
 10. Acesso, autenticação e privacidade.
+11. RN-053: desempate, nova ação após expiração e tratamento de efeito externo parcial.
