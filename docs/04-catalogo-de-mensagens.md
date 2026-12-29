@@ -198,3 +198,18 @@ Referências a regras e casos de teste são identificadores propostos para a doc
 
 ---
 *Documento de análise funcional — versão 0.2. Não substitui aprovação de negócio, implementação ou evidência de execução.*
+
+
+## Mensagens de concorrência e nova confirmação — RN-053
+
+IDs novos, sem reutilizar mensagens existentes. Não indicar falha definitiva quando o resultado ainda for desconhecido.
+
+| ID | Situação | Mensagem proposta | Tipo | Rastreabilidade |
+|---|---|---|---|---|
+| MSG-CON-001 | Contratação em proposta desatualizada | Esta proposta foi atualizada. Consulte a proposta vigente e revise a cobertura e o valor antes de confirmar a contratação. | Aviso | RN-011/053; RF-067/071 |
+| MSG-CON-002 | Alteração anterior falhou; contratação concorrente não efetivada | Não foi possível concluir sua solicitação de alteração. Para sua segurança, a contratação não foi realizada. Revise sua proposta vigente e confirme novamente caso deseje contratar. | Aviso | RN-053; RF-079/080 |
+| MSG-CON-003 | Contratação anterior falhou; alteração concorrente não efetivada | Não foi possível concluir sua contratação. A alteração não foi realizada. Consulte sua proposta e solicite a alteração novamente, se desejar. | Aviso | RN-053; RF-080/085 |
+| MSG-CON-004 | Alteração de proposta já contratada | Esta proposta já foi contratada e não pode mais ser alterada. Para solicitar outra cobertura, inicie uma nova solicitação. | Aviso | RN-053; RF-068/088/089 |
+| MSG-CON-005 | Operação anterior pendente ou resultado desconhecido | Ainda estamos verificando sua solicitação anterior. Nenhuma nova operação foi concluída. Aguarde e consulte novamente antes de prosseguir. | Informativa | RN-025/053; RF-078/090 |
+
+MSG-ALT-010 permanece aplicável para proposta substituída com número conhecido; MSG-CON-001 complementa a revisão de contratação. MSG-REC-001/002 continuam aplicáveis à recuperação. Casos de teste específicos serão vinculados na matriz.
