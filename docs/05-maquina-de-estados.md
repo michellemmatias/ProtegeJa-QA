@@ -106,3 +106,20 @@ A tabela é expectativa preliminar. Acesso autorizado e privacidade ainda precis
 
 ---
 *Modelo preliminar para análise e elaboração de testes. Não representa execução ou homologação.*
+
+
+## 9. Controle de concorrência — RN-053
+
+O controle de operações não cria um novo estado de proposta. A fila/ordem de recebimento e o resultado da operação são metadados distintos do estado RASCUNHO, VIGENTE, ALTERADA, CONTRATADA, EXPIRADA ou CANCELADA.
+
+| Operação anterior | Resultado | Estado da proposta | Operação concorrente antiga | Nova ação explícita |
+|---|---|---|---|---|
+| Alteração | Efetivada | Anterior ALTERADA; nova VIGENTE | Revalidar e bloquear uso da antiga | Revisar nova proposta |
+| Contratação | Efetivada | CONTRATADA | Bloquear alteração ou contratação incompatível | Nova solicitação independente, se cabível |
+| Alteração | Falha confirmada sem efeitos | Permanece conforme estado oficial | Não efetivar automaticamente | Revisar e confirmar contratação ou solicitar alteração novamente |
+| Contratação | Falha confirmada sem efeitos | Permanece conforme estado oficial | Não efetivar automaticamente | Solicitar alteração novamente ou confirmar contratação após revisão |
+| Qualquer | Desconhecido/pendente | Não presumir | Aguardar recuperação/reconciliação | Somente após estado seguro e elegibilidade |
+
+Na nova ação, consultar status, versão, contratação/apólice, pendências, validade e saldo. Nenhuma transição é autorizada apenas pelo estado exibido na interface. Repetição técnica usa o mesmo ID e não substitui nova ação explícita. RN-026 permanece como proteção contra efeitos duplicados; RN-053 define a precedência e tratamento da concorrente antiga.
+
+Pendência: critério de desempate e comportamento de nova ação após expiração; RN-021 a RN-024 continuam vigentes.
